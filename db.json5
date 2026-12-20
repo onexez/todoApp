@@ -1,0 +1,9 @@
+{
+  tasks: [
+    { title: "цуйцуцй", isDone: false, id: "nZ8m2yaA_5Y" },
+    { title: "уцйуцйуй", isDone: false, id: "zEO4vSLtW4Y" },
+    { title: "ewwqeq", isDone: false, id: "1WAO7TGItng" },
+    { title: "example", isDone: false, id: "123" },
+  ],
+  $schema: "./node_modules/json-server/schema.json",
+}
