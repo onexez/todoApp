@@ -1,6 +1,9 @@
 import { memo, useContext } from "react";
-import { TasksContext } from "../context/TasksContext";
-import RouterLink from "./RouterLink";
+import { TasksContext } from "../../context/TasksContext";
+import RouterLink from "../RouterLink/RouterLink";
+import styles from "./TodoItem.module.scss";
+import useCombinedRefs from "../../hooks/useCombinedRefs";
+import { useRef } from "react";
 
 const TodoItem = (props) => {
   const { className = "", id, title, isDone } = props;
@@ -11,26 +14,28 @@ const TodoItem = (props) => {
     toggleCompletedTasks,
   } = useContext(TasksContext);
 
+  const animationRef = useRef(null);
+  const combinedRef = useCombinedRefs(
+    id === firstIncompleteTaskId ? firstIncompleteTaskRef : null,
+    animationRef,
+  );
   return (
-    <li
-      className={`todo-item ${className}`}
-      ref={id === firstIncompleteTaskId ? firstIncompleteTaskRef : null}
-    >
+    <li className={`${styles.todoItem} ${className}`} ref={combinedRef}>
       <input
-        className='todo-item__checkbox'
+        className={styles.todoItem__checkbox}
         id={id}
         type='checkbox'
         checked={isDone}
         onChange={(target) => toggleCompletedTasks(id, target.checked)}
       />
-      <label className='todo-item__label visually-hidden' htmlFor={id}>
+      <label className={styles.label} htmlFor={id}>
         {title}
       </label>
       <RouterLink to={`/tasks/${id}`} aria-label='Task detail page'>
         {title}
       </RouterLink>
       <button
-        className='todo-item__delete-button'
+        className={styles.deleteButton}
         aria-label='Delete'
         title='Delete'
         onClick={() => deleteTask(id)}

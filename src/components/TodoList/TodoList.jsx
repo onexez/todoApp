@@ -1,6 +1,6 @@
-import TodoItem from "./TodoItem";
+import TodoItem from "../TodoItem/TodoItem";
 import { memo, useContext } from "react";
-import { TasksContext } from "../context/TasksContext";
+import { TasksContext } from "../../context/TasksContext";
 
 const TodoList = () => {
   const { tasks, filteredTasks } = useContext(TasksContext);

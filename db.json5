@@ -1,9 +1,1 @@
-{
-  tasks: [
-    { title: "цуйцуцй", isDone: false, id: "nZ8m2yaA_5Y" },
-    { title: "уцйуцйуй", isDone: false, id: "zEO4vSLtW4Y" },
-    { title: "ewwqeq", isDone: false, id: "1WAO7TGItng" },
-    { title: "example", isDone: false, id: "123" },
-  ],
-  $schema: "./node_modules/json-server/schema.json",
-}
+{tasks:[{title:'цуйцуцй',isDone:false,id:'nZ8m2yaA_5Y'},{title:'уцйуцйуй',isDone:false,id:'zEO4vSLtW4Y'},{title:'ewwqeq',isDone:false,id:'1WAO7TGItng'},{title:'example',isDone:false,id:'123'},{title:'fdsafda',isDone:false,id:'o69I_-BemkI'},{title:'sdfasfda',isDone:false,id:'PI_7-UynnOU'},{title:'fasdfa',isDone:false,id:'8SFaAOkqtzA'},{title:'fdsafda',isDone:false,id:'llR7971OOV4'},{title:'fdasdfasfdsaf',isDone:false,id:'k9fX0X8kBe0'},{title:'dsafdas',isDone:false,id:'qCLyTXWTkTw'},{title:'fdasf',isDone:false,id:'EV2jvg8dLfI'},{title:'das',isDone:false,id:'fVERDdf0VNc'},{title:'fas',isDone:false,id:'6f864r_dXc4'}],$schema:'./node_modules/json-server/schema.json'}

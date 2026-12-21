@@ -1,14 +1,14 @@
 import { useContext } from "react";
-import Field from "./Field";
-import { TasksContext } from "../context/TasksContext";
+import Field from "../Field/Field";
+import { TasksContext } from "../../context/TasksContext";
 
-const SearchTaskForm = () => {
+const SearchTaskForm = ({ styles }) => {
   const { searchQuery, setSearchQuery } = useContext(TasksContext);
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} className='todo__form'>
+    <form onSubmit={(e) => e.preventDefault()} className={styles.form}>
       <Field
-        className='todo__field'
+        className={styles.field}
         id='search-task'
         label='Search task'
         type='search'
