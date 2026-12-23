@@ -2,8 +2,6 @@ import { memo, useContext } from "react";
 import { TasksContext } from "../../context/TasksContext";
 import RouterLink from "../RouterLink/RouterLink";
 import styles from "./TodoItem.module.scss";
-import useCombinedRefs from "../../hooks/useCombinedRefs";
-import { useRef } from "react";
 
 const TodoItem = (props) => {
   const { className = "", id, title, isDone } = props;
@@ -12,21 +10,21 @@ const TodoItem = (props) => {
     firstIncompleteTaskRef,
     deleteTask,
     toggleCompletedTasks,
+    isDisappearingTaskId,
+    isAppearingTaskId,
   } = useContext(TasksContext);
 
-  const animationRef = useRef(null);
-  const combinedRef = useCombinedRefs(
-    id === firstIncompleteTaskId ? firstIncompleteTaskRef : null,
-    animationRef,
-  );
   return (
-    <li className={`${styles.todoItem} ${className}`} ref={combinedRef}>
+    <li
+      className={`${styles.todoItem} ${className} ${isDisappearingTaskId === id ? styles.isDisappearing : ""} ${isAppearingTaskId === id ? styles.isAppearing : ""} `}
+      ref={firstIncompleteTaskId ? firstIncompleteTaskRef : null}
+    >
       <input
         className={styles.todoItem__checkbox}
         id={id}
         type='checkbox'
         checked={isDone}
-        onChange={(target) => toggleCompletedTasks(id, target.checked)}
+        onChange={({ target }) => toggleCompletedTasks(id, target.checked)}
       />
       <label className={styles.label} htmlFor={id}>
         {title}

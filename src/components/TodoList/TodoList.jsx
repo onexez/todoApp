@@ -4,7 +4,9 @@ import { TasksContext } from "../../context/TasksContext";
 
 const TodoList = () => {
   const { tasks, filteredTasks } = useContext(TasksContext);
-  const hasTasks = true;
+
+  const visibleTasks = filteredTasks ?? tasks;
+  const hasTasks = visibleTasks.length > 0;
 
   if (!hasTasks) {
     return <div className='todo__empty-message'>No tasks to display</div>;
@@ -12,8 +14,8 @@ const TodoList = () => {
 
   return (
     <ul className='todo__list'>
-      {(filteredTasks ?? tasks).map((task) => (
-        <TodoItem key={task.id} className='todo__ item' {...task} />
+      {visibleTasks.map((task) => (
+        <TodoItem key={task.id} className='todo__item' {...task} />
       ))}
     </ul>
   );

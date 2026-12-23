@@ -15,6 +15,8 @@ export const TasksProvider = ({ children }) => {
     setSearchQuery,
     newTaskTitleRef,
     addTask,
+    isDisappearingTaskId,
+    isAppearingTaskId,
   } = useTasks();
 
   const { firstIncompleteTaskId, firstIncompleteTaskRef } =
@@ -36,6 +38,8 @@ export const TasksProvider = ({ children }) => {
         setSearchQuery,
         newTaskTitleRef,
         addTask,
+        isDisappearingTaskId,
+        isAppearingTaskId,
       }}
     >
       {children}

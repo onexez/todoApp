@@ -1,17 +1,22 @@
-const useCombinedRefs = (...refs) => {
-  return (node) => {
-    refs.forEach((ref) => {
-      if (!ref) {
-        return;
-      }
+import { useCallback } from "react";
 
-      if (typeof ref === "function") {
-        ref(node);
-      } else {
-        ref.current = node;
-      }
-    });
-  };
+const useCombinedRefs = (firstRef, secondRef) => {
+  return useCallback(
+    (node) => {
+      [firstRef, secondRef].forEach((ref) => {
+        if (!ref) {
+          return;
+        }
+
+        if (typeof ref === "function") {
+          ref(node);
+        } else {
+          ref.current = node;
+        }
+      });
+    },
+    [firstRef, secondRef],
+  );
 };
 
 export default useCombinedRefs;

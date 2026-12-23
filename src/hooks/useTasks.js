@@ -6,6 +6,8 @@ const useTasks = () => {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [newTaskTitle, setNewTaskTitle] = useState("");
+  const [isDisappearingTaskId, setIsDisappearingTaskId] = useState(null);
+  const [isAppearingTaskId, setIsAppearingTaskId] = useState(null);
 
   const newTaskTitleRef = useRef(null);
 
@@ -22,14 +24,20 @@ const useTasks = () => {
 
   const deleteTask = useCallback((taskId) => {
     tasksAPI.delete(taskId).then(() => {
-      setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+      setIsDisappearingTaskId(taskId);
+      setTimeout(() => {
+        setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+        setIsDisappearingTaskId(null);
+      }, 400);
     });
   }, []);
 
   const toggleCompletedTasks = useCallback((taskId, isDone) => {
     tasksAPI.toggleComplete(taskId, isDone).then(() => {
-      setTasks(() =>
-        tasks.map((task) => (task.id === taskId ? { ...task, isDone } : task)),
+      setTasks((prevTasks) =>
+        prevTasks.map((task) =>
+          task.id === taskId ? { ...task, isDone } : task,
+        ),
       );
     });
   }, []);
@@ -45,6 +53,10 @@ const useTasks = () => {
       setNewTaskTitle("");
       setSearchQuery("");
       newTaskTitleRef.current?.focus();
+      setIsAppearingTaskId(addedTask.id);
+      setTimeout(() => {
+        setIsAppearingTaskId(null);
+      }, 400);
     });
   }, []);
 
@@ -76,6 +88,8 @@ const useTasks = () => {
     setSearchQuery,
     newTaskTitleRef,
     addTask,
+    isDisappearingTaskId,
+    isAppearingTaskId,
   };
 };
 
