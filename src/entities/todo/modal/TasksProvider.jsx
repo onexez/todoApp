@@ -10,8 +10,7 @@ export const TasksProvider = ({ children }) => {
     deleteAllTasks,
     deleteTask,
     toggleCompletedTasks,
-    newTaskTitle,
-    setNewTaskTitle,
+
     searchQuery,
     setSearchQuery,
     newTaskTitleRef,
@@ -30,8 +29,7 @@ export const TasksProvider = ({ children }) => {
       deleteAllTasks,
       deleteTask,
       toggleCompletedTasks,
-      newTaskTitle,
-      setNewTaskTitle,
+
       searchQuery,
       setSearchQuery,
       newTaskTitleRef,
@@ -47,8 +45,7 @@ export const TasksProvider = ({ children }) => {
       deleteAllTasks,
       deleteTask,
       toggleCompletedTasks,
-      newTaskTitle,
-      setNewTaskTitle,
+
       searchQuery,
       setSearchQuery,
       newTaskTitleRef,

@@ -2,6 +2,7 @@ import { memo, useContext } from "react";
 import { TasksContext } from "../../modal/TasksContext";
 import RouterLink from "@/shared/ui/RouterLink";
 import styles from "./TodoItem.module.scss";
+import { highlightCaseInsensitive } from "@/shared/utils/highlight";
 const TodoItem = (props) => {
   const { className = "", id, title, isDone } = props;
   const {
@@ -11,7 +12,10 @@ const TodoItem = (props) => {
     toggleCompletedTasks,
     isDisappearingTaskId,
     isAppearingTaskId,
+    searchQuery,
   } = useContext(TasksContext);
+
+  const highlightedTitle = highlightCaseInsensitive(title, searchQuery);
 
   return (
     <li
@@ -25,11 +29,11 @@ const TodoItem = (props) => {
         checked={isDone}
         onChange={({ target }) => toggleCompletedTasks(id, target.checked)}
       />
-      <label className={styles.label} htmlFor={id}>
+      <label className={`${styles.label} visually-hidden`} htmlFor={id}>
         {title}
       </label>
-      <RouterLink to={`/tasks/${id}`} aria-label='Task detail page'>
-        {title}
+      <RouterLink to={`tasks/${id}`} aria-label='Task detail page'>
+        <span dangerouslySetInnerHTML={{ __html: highlightedTitle }} />
       </RouterLink>
       <button
         className={styles.deleteButton}
